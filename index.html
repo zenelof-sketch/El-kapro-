@@ -10,13 +10,13 @@
 body{margin:0;height:100dvh;display:flex;flex-direction:column;font-family:sans-serif;background:#111;color:#fff}
 [hidden]{display:none!important}
 header{padding:14px;background:#1565c0;font-size:20px}
-nav,#barre{display:flex;gap:8px;padding:8px}
+nav,#barre{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
 #entree{display:flex;flex-direction:column;gap:12px;padding:20px;overflow-y:auto}
 #liste{flex:1;overflow-y:auto;padding:12px}
 .msg{background:#2a2a2a;padding:10px;border-radius:12px;margin-bottom:8px;overflow-wrap:anywhere}
 input{padding:12px;border-radius:20px;border:0;font-size:16px}
 #texte{flex:1;min-width:0}
-button{padding:10px 14px;border-radius:20px;border:0;background:#42a5f5;font-size:15px}
+button{padding:10px 12px;border-radius:20px;border:0;background:#42a5f5;font-size:14px}
 </style>
 </head>
 <body>
@@ -32,8 +32,9 @@ button{padding:10px 14px;border-radius:20px;border:0;background:#42a5f5;font-siz
   <button id="messages">Discussion</button>
   <button id="annonces">Annonces</button>
   <button id="membres">Demandes</button>
-  <button onclick="location.href='groupes.html'">Groupes</boutton>
- <button id="quitter">Quitter</button>
+  <button onclick="location.href='groupes.html'">Groupes</button>
+  <button id="quitter">Quitter</button>
+</nav>
 <div id="liste" hidden></div>
 <div id="barre" hidden>
   <input id="texte" placeholder="Écris ici" maxlength="500">
@@ -149,4 +150,15 @@ function envoyer() {
     .catch((e) => alert("Non envoyé : " + e.code));
 }
 $("envoyer").onclick = envoyer;
-$("texte").onkeydown = (e)b
+$("texte").onkeydown = (e) => { if (e.key === "Enter") envoyer(); };
+
+onSnapshot(derniers("annonces"), (r) => {
+  $("public").textContent = "";
+  r.docs.forEach((d) => $("public").append(bulle("📢 " + d.data().texte)));
+}, () => {});
+
+await auth.authStateReady();
+if (auth.currentUser) suivre(auth.currentUser);
+</script>
+</body>
+</html>
