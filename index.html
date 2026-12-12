@@ -32,8 +32,8 @@ button{padding:10px 14px;border-radius:20px;border:0;background:#42a5f5;font-siz
   <button id="messages">Discussion</button>
   <button id="annonces">Annonces</button>
   <button id="membres">Demandes</button>
-  <button id="quitter">Quitter</button>
-</nav>
+  <button onclick="location.href='groupes.html'">Groupes</boutton>
+ <button id="quitter">Quitter</button>
 <div id="liste" hidden></div>
 <div id="barre" hidden>
   <input id="texte" placeholder="Écris ici" maxlength="500">
@@ -149,15 +149,4 @@ function envoyer() {
     .catch((e) => alert("Non envoyé : " + e.code));
 }
 $("envoyer").onclick = envoyer;
-$("texte").onkeydown = (e) => { if (e.key === "Enter") envoyer(); };
-
-onSnapshot(derniers("annonces"), (r) => {
-  $("public").textContent = "";
-  r.docs.forEach((d) => $("public").append(bulle("📢 " + d.data().texte)));
-}, () => {});
-
-await auth.authStateReady();
-if (auth.currentUser) suivre(auth.currentUser);
-</script>
-</body>
-</html>
+$("texte").onkeydown = (e)b
